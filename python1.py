@@ -808,15 +808,88 @@
 #         print(f"{i}:{freq[i]}")
 
 #QUESTION59 ( Print each digit in words)
-num = int(input())
-words = ["zero","one","two","three","four","five","six","seven","eight","nine"]
-if num == 0:
-    print("zero")
+# num = int(input())
+# words = ["zero","one","two","three","four","five","six","seven","eight","nine"]
+# if num == 0:
+#     print("zero")
+# else:
+#     while num > 0:
+#         digit = num % 10
+#         num //= 10
+#         if num > 0:
+#             print(words[digit], end=" ")
+#         else:
+#             print(words[digit])
+
+#QUESTION60 (Greatest Common Divisor (GCD) of two numbers)
+# This approach repeatedly replaces the larger number with the remainder of dividing the two numbers (a % b) until the remainder becomes 0. The remaining non-zero value is the GCD.
+# def euclidean(a, b):
+#     while b != 0:
+#         remainder = a % b
+#         a = b 
+#         b = remainder
+#     return a
+# a, b = map(int, input().split())
+# print(euclidean(a, b))
+
+#QUESTION61 (PRINT ROWS SUM ,COLM SUM ,DIAG SUM ,BALANCE)
+# n = int(input())
+# grid = []
+# for i in  range(n):
+#     values = input()
+#     row = [int(v) for v in values]
+#     grid.append(row)
+
+# row_sum = []
+# for r in range(n):
+#     total = 0
+#     for c in range(n):
+#         total += grid[r][c]
+#     row_sum.append(total)
+
+# column_sum = []
+# for c in range(n):
+#     total = 0
+#     for r in range(n):
+#         total += grid[r][c]
+#     column_sum.append(total)
+
+# diag_sum = 0
+# for i in range(n):
+#     diag_sum += grid[i][i]
+
+# print("rows:")
+# for i in range(n):
+#     print(row_sum[i])
+# print("column:")
+# for i in range(n):
+#     print(column_sum[i])
+# print("main diagonal")
+# print(diag_sum)
+# print("balance:")
+# for i in range(n):
+#     print(row_sum[i]-column_sum[i])
+
+
+#QUESTION62 (MATRIX MULTIPLICATION)
+n, m = map(int, input().split())
+A = []
+for _ in range(n):
+    A.append(list(map(int, input().split())))
+
+p, q = map(int, input().split())
+B = []
+for _ in range(p):
+    B.append(list(map(int, input().split())))
+
+if m != p:
+    print("Imcompatiable dimensions")
 else:
-    while num > 0:
-        digit = num % 10
-        num //= 10
-        if num > 0:
-            print(words[digit], end=" ")
-        else:
-            print(words[digit])
+    C = [[0 for _ in range(q)] for _ in range(n)]
+
+    for i in range(n):
+        for j in range(q):
+            for k in range(m):
+                C[i][j] += A[i][k] * B[k][j]
+    for row in C:
+        print(*row)
